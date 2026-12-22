@@ -11,6 +11,8 @@ const NEW_TITLE := "Novo cantinho"
 ## Falso quando o navegador não deixa guardar nada, como em algumas janelas anônimas.
 var can_store := true
 
+var _has_changes := false
+
 @onready var _autosave := Timer.new()
 
 
@@ -105,7 +107,8 @@ func duplicate_room(id: String) -> void:
 
 
 func remove(id: String) -> void:
-	_autosave.stop()
+	if id == Room.id:
+		_has_changes = false
 	DirAccess.remove_absolute(_path(id))
 	if id == Room.id:
 		Room.id = ""
@@ -114,15 +117,16 @@ func remove(id: String) -> void:
 
 
 func save_now() -> void:
-	if _autosave.is_stopped():
+	if not _has_changes:
 		return
-	_autosave.stop()
+	_has_changes = false
 	_store(Room.id, export_text())
 	list_changed.emit()
 
 
 func _save_soon() -> void:
 	if can_store and not Room.is_dragging():
+		_has_changes = true
 		_autosave.start()
 
 

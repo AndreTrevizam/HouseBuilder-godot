@@ -46,8 +46,8 @@ button_group = SubResource("BrowseGroup")
 text = "Por função"
 
 [node name="ChipScroll" type="ScrollContainer" parent="."]
-custom_minimum_size = Vector2(0, 46)
-horizontal_scroll_mode = 3
+custom_minimum_size = Vector2(0, 54)
+horizontal_scroll_mode = 1
 vertical_scroll_mode = 0
 
 [node name="Chips" type="HBoxContainer" parent="ChipScroll"]

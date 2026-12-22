@@ -3,7 +3,7 @@ extends ScrollContainer
 
 const CATALOG: Catalog = preload("res://furniture/catalog.tres")
 const CARD := preload("res://ui/card.tscn")
-const CARD_SIZE := Vector2(76, 92)
+const CARD_SIZE := Vector2(73, 92)
 
 var _cards: Dictionary[SurfaceFinish, Card] = {}
 

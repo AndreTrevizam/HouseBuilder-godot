@@ -2,7 +2,9 @@
 
 [ext_resource type="FontVariation" path="res://ui/fonts/heavy.tres" id="1_7any1"]
 [ext_resource type="FontVariation" path="res://ui/fonts/bold.tres" id="2_3fgq6"]
+[ext_resource type="Texture2D" path="res://ui/icons/switch_on.svg" id="3_rtqkv"]
 [ext_resource type="Texture2D" path="res://ui/icons/slider_grabber.svg" id="3_y5ki2"]
+[ext_resource type="Texture2D" path="res://ui/icons/switch_off.svg" id="4_47c11"]
 [ext_resource type="Texture2D" path="res://ui/icons/chevron.svg" id="4_rtqkv"]
 [ext_resource type="FontVariation" path="res://ui/fonts/regular.tres" id="5_47c11"]
 
@@ -1040,14 +1042,14 @@ CardName/base_type = &"Label"
 CardName/colors/font_color = Color(0.23921569, 0.2, 0.2509804, 1)
 CardName/font_sizes/font_size = 13
 CardName/fonts/font = ExtResource("2_3fgq6")
-CheckButton/colors/button_checked_color = Color(0.8509804, 0.44313726, 0.30980393, 1)
-CheckButton/colors/button_unchecked_color = Color(0.79607844, 0.73333335, 0.6509804, 1)
 CheckButton/colors/font_color = Color(0.23921569, 0.2, 0.2509804, 1)
 CheckButton/colors/font_focus_color = Color(0.23921569, 0.2, 0.2509804, 1)
 CheckButton/colors/font_hover_color = Color(0.23921569, 0.2, 0.2509804, 1)
 CheckButton/colors/font_hover_pressed_color = Color(0.23921569, 0.2, 0.2509804, 1)
 CheckButton/colors/font_pressed_color = Color(0.23921569, 0.2, 0.2509804, 1)
 CheckButton/fonts/font = ExtResource("2_3fgq6")
+CheckButton/icons/checked = ExtResource("3_rtqkv")
+CheckButton/icons/unchecked = ExtResource("4_47c11")
 CheckButton/styles/disabled = SubResource("StyleBoxFlat_6eqeh")
 CheckButton/styles/focus = SubResource("StyleBoxFlat_qijjd")
 CheckButton/styles/hover = SubResource("StyleBoxFlat_qx2h7")
