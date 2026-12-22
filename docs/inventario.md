@@ -82,6 +82,12 @@ O que o jogo original faz, e como cada item foi conferido nesta versão.
 | 44 | Dois dedos aproximam e deslocam | Jogado |
 | 45 | Controle de toque para andar, e arrastar para olhar | Jogado |
 
+## Abertura
+
+| # | Comportamento | Conferido |
+| --- | --- | --- |
+| 46 | "Arrumando o cantinho…" enquanto carrega | Jogado, com rede lenta |
+
 ## Mudou de propósito
 
 - Sem botões de redes sociais e sem Vercel Analytics.

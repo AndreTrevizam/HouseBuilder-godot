@@ -78,4 +78,4 @@ godot --headless --path . --export-release Mac export/mac/Cantinho.zip
 godot --headless --path . --export-release Windows export/windows/Cantinho.exe
 ```
 
-O jogo no navegador não usa threads, então funciona em qualquer hospedagem de arquivos estáticos. Ative a compressão Brotli ou gzip no servidor: sem ela, o download passa de 8 MB para 34 MB.
+O jogo no navegador não usa threads, então funciona em qualquer hospedagem de arquivos estáticos. Ative a compressão Brotli ou gzip no servidor: sem ela, o download passa de 9 MB para 34 MB.
