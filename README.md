@@ -1,6 +1,6 @@
 # Cantinho (Godot)
 
-Um jogo tranquilo de montar e decorar um cômodo. É o port para Godot 4.8 do [HouseBuilder](https://github.com/AndreTrevizam/HouseBuilder), feito em React e Three.js.
+Um jogo tranquilo de montar e decorar um cômodo. É o port para Godot 4.8 do HouseBuilder, feito em React e Three.js.
 
 A plataforma principal é o navegador. Também há exportação para Mac e Windows.
 
@@ -59,7 +59,7 @@ As regras que não dependem de tela têm testes:
 godot --headless --path . res://tests/run_tests.tscn
 ```
 
-O resto é testado jogando, com o [godot-pilot](../godot-pilot):
+O resto é testado jogando, com o godot-pilot, um projeto separado:
 
 ```sh
 godot-pilot open project=. mode=browser
