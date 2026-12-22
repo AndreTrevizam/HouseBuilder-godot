@@ -4,8 +4,10 @@ import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const PROJECT = fileURLToPath(new URL('..', import.meta.url))
-const ITEMS = fs.readdirSync(`${PROJECT}/furniture/items`).map(file =>
-  fs.readFileSync(`${PROJECT}/furniture/items/${file}`, 'utf8').match(/^name = "(.*)"/m)[1])
+const ITEMS = fs.readdirSync(`${PROJECT}/furniture/items`).map(file => {
+  const text = fs.readFileSync(`${PROJECT}/furniture/items/${file}`, 'utf8')
+  return { name: text.match(/^name = "(.*)"/m)[1], attachment: Number(text.match(/^attachment = (\d)/m)?.[1] ?? 0), hasTop: /^top_size/m.test(text) }
+})
 const HUD = '/root/Main/Interface/Hud'
 const FLOOR = 0, RUG = 1, SURFACE = 2, WALL = 3, CEILING = 4, OPENING = 5
 const ON_WALL = [WALL, OPENING]
@@ -35,7 +37,6 @@ async function observe(session) {
     drawn: Object.keys(await read(session, '/root/Main/RoomView', '_views')),
     isDragging: (await read(session, '/root/Room', '_before_drag')) !== null,
     isPhoto: await read(session, '/root/Main', '_is_photo_mode'),
-    notice: (await read(session, `${HUD}/Toast`, 'visible')) ? await read(session, `${HUD}/Toast/Text`, 'text') : '',
   }
 }
 
@@ -49,10 +50,32 @@ async function openTab(session, name) {
 const undo = session => session.key({ keys: ['ControlOrMeta', 'KeyZ'] })
 const redo = session => session.key({ keys: ['ControlOrMeta', 'Shift', 'KeyZ'] })
 const letGo = session => session.key({ keys: 'Escape' })
-const inRoom = rng => [rng.between(330, 860), rng.between(180, 590)]
 
-async function forgetNotice(session) {
-  if (await read(session, `${HUD}/Toast`, 'visible')) await session.wait({ node: `${HUD}/Toast`, property: 'visible', equals: false })
+// Cantos do piso e das duas paredes do fundo na vista inicial, em uma tela de 1280 × 720.
+const FLOOR_ON_SCREEN = [[615, 330], [840, 395], [675, 530], [445, 425]]
+const WALLS_ON_SCREEN = [[[620, 175], [870, 235], [845, 375], [620, 310]], [[395, 260], [605, 175], [605, 310], [440, 410]]]
+const PIXELS_PER_METER = 60
+
+function inside([a, b, c, d], rng) {
+  const [u, v] = [rng.next(), rng.next()]
+  return [0, 1].map(i => (a[i] * (1 - u) + b[i] * u) * (1 - v) + (d[i] * (1 - u) + c[i] * u) * v)
+}
+
+const anywhere = rng => [rng.between(330, 860), rng.between(180, 590)]
+const onFloor = rng => (rng.next() < 0.15 ? anywhere(rng) : inside(FLOOR_ON_SCREEN, rng))
+const onWall = rng => (rng.next() < 0.15 ? anywhere(rng) : inside(rng.pick(WALLS_ON_SCREEN), rng))
+
+// Onde um item do cômodo aparece na tela, na altura pedida (0 é a base, 1 é o topo).
+async function screenSpot(session, item, height) {
+  const { items } = await session.look({ image: false })
+  const seen = items.find(({ node }) => node.includes('/Furniture/') && node.includes(`_${item.id.slice(0, 4)}`))
+  return seen && [seen.x, seen.y - item.size[1] * (height - 0.5) * PIXELS_PER_METER * scale]
+}
+
+// Metade das vezes escolhe um item que tem algo em cima, porque ali moram os casos difíceis.
+function pickIndex(rng, items) {
+  const loaded = items.filter(item => items.some(other => other.attachment === SURFACE && other.parent_id === item.id))
+  return items.indexOf(rng.next() < 0.5 && loaded.length ? rng.pick(loaded) : rng.pick(items))
 }
 
 // Guarda o que cada ação composta viu no meio do caminho, para as regras compararem.
@@ -62,44 +85,54 @@ let knownErrors = 0
 const actions = [
   {
     name: 'colocar', weight: 9,
-    make: rng => ({ item: rng.pick(ITEMS), spot: inRoom(rng), turns: rng.integer(0, 3) }),
-    async play(session, { item, spot, turns }) {
+    make(rng, state) {
+      const tables = state.room.items.filter(other => other.top[0] > 0)
+      const stacking = tables.length ? ITEMS.filter(other => other.attachment === SURFACE) : ITEMS.filter(other => other.hasTop)
+      const item = rng.pick(rng.next() < 0.4 ? stacking : ITEMS)
+      const table = item.attachment === SURFACE ? rng.pick(tables) : undefined
+      const spot = ON_WALL.includes(item.attachment) ? onWall(rng) : onFloor(rng)
+      return { item: item.name, spot, table: table && state.room.items.indexOf(table), turns: rng.integer(0, 3) }
+    },
+    async play(session, { item, spot, table, turns }) {
+      const parent = (await observe(session)).room.items[table]
+      const target = (parent && (await screenSpot(session, parent, 1))) ?? Object.values(at(spot))
       await letGo(session)
       await openTab(session, 'CatalogTab')
       await session.reveal({ text: item })
       await session.click({ text: item })
       for (let i = 0; i < turns; i++) await session.key({ keys: 'r' })
-      await forgetNotice(session)
-      await session.click(at(spot))
-      memory = { wasRefused: true }
+      await session.click({ x: target[0], y: target[1] })
+      memory = { hasNewNotice: (await read(session, `${HUD}/Toast/Hide`, 'time_left')) > 2.5 }
       await letGo(session)
     },
   },
   {
     name: 'escolher e mexer', weight: 6,
     make: (rng, state) => state.room.items.length
-      ? { spot: inRoom(rng), keys: rng.pick(['r', ['Shift', 'r'], 'Delete', ['ControlOrMeta', 'd']]) } : null,
-    async play(session, { spot, keys }) {
+      ? { index: pickIndex(rng, state.room.items), keys: rng.pick(['r', ['Shift', 'r'], 'Delete', ['ControlOrMeta', 'd']]) } : null,
+    async play(session, { index, keys }) {
+      const item = (await observe(session)).room.items[index]
+      const spot = item && (await screenSpot(session, item, 0.5))
       await letGo(session)
-      await session.click(at(spot))
+      if (!spot) return
+      await session.click({ x: spot[0], y: spot[1] })
       await session.key({ keys })
     },
   },
   {
     name: 'arrastar item', weight: 6,
-    make: (rng, state) => state.room.items.length ? { index: rng.integer(0, state.room.items.length - 1), to: inRoom(rng) } : null,
-    async play(session, { index, to }) {
-      await letGo(session)
-      const items = (await session.look({ image: false })).items.filter(item => /Furniture\/[^/]*$/.test(item.node))
-      const item = items[index % Math.max(1, items.length)]
-      if (!item) return
-      const from = [item.x, item.y - 6 * scale]
+    make: (rng, state) => state.room.items.length
+      ? { index: pickIndex(rng, state.room.items), by: [rng.between(-130, 130), rng.between(-80, 80)] } : null,
+    async play(session, { index, by }) {
       const before = await observe(session)
+      const item = before.room.items[index]
+      const from = item && (await screenSpot(session, item, 0.5))
+      await letGo(session)
+      if (!from) return
       await session.click({ x: from[0], y: from[1] })
       if (!(await read(session, '/root/Builder', 'selected_id'))) return
-      await session.drag({ from, to: Object.values(at(to)), steps: 5, ms: 60 })
-      const after = await observe(session)
-      if (same(before, after)) return
+      await session.drag({ from, by: by.map(value => value * scale), steps: 5, ms: 60 })
+      if (same(before, await observe(session))) return
       await undo(session)
       memory = { before, undone: await observe(session) }
       await redo(session)
@@ -232,7 +265,7 @@ const invariants = {
     return String(saved) !== String(drawn) && `${saved.length} no cômodo, ${drawn.length} na tela`
   },
   'toda recusa avisa o motivo': ({ before, after, action }) =>
-    action === 'colocar' && memory.wasRefused && same(before, after) && !after.notice && 'nada mudou e nenhum aviso apareceu',
+    action === 'colocar' && same(before, after) && !memory.hasNewNotice && 'nada mudou e nenhum aviso apareceu',
   'desfazer e refazer voltam ao mesmo cômodo': ({ action }) =>
     ['desfazer e refazer', 'fechar e abrir'].includes(action) && memory.returned && !same(memory.before, memory.returned) && action,
   'um arrasto é um passo só': ({ action }) =>

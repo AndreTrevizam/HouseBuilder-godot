@@ -141,7 +141,9 @@ offset_top = 88.0
 grow_horizontal = 2
 
 [node name="Text" type="Label" parent="Building/MemoryWarning"]
-text = "Seu navegador não está salvando. Use Exportar para não perder seu cantinho."
+horizontal_alignment = 1
+text = "Seu navegador não está salvando.
+Use Exportar para não perder seu cantinho."
 
 [node name="Toolbar" parent="Building" instance=ExtResource("10")]
 unique_name_in_owner = true

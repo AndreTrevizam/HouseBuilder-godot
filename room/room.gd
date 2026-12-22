@@ -101,7 +101,13 @@ func rename(new_title: String) -> void:
 
 
 ## Substitui o cômodo inteiro e esquece o histórico.
-func open(room_id: String, room_title: String, room_layout := RoomLayout.new(), room_hour := DEFAULT_HOUR, room_weather := CATALOG.weathers[0]) -> void:
+func open(
+	room_id: String,
+	room_title: String,
+	room_layout := RoomLayout.new(),
+	room_hour := DEFAULT_HOUR,
+	room_weather := CATALOG.weathers[0],
+) -> void:
 	id = room_id
 	title = room_title
 	layout = room_layout
