@@ -106,7 +106,6 @@ func _fit_screen() -> void:
 	%Brand.visible = not _is_compact
 	for row: HBoxContainer in [%Row, %Tabs]:
 		row.add_theme_constant_override("separation", 0 if _is_compact else 8)
-	%Toast.is_at_top = _is_compact
 	%Grip.visible = _is_compact
 	%PhotoBar.set_compact(_is_compact)
 	_place_panel()

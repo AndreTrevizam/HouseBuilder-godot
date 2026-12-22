@@ -7,6 +7,9 @@ const GHOST_ALPHA := 0.55
 const LAMP_MATERIALS: Array[String] = ["lamp", "bulb"]
 const LAMP_GLOW := 1.1
 
+# Itens com a mesma aparência dividem os materiais, que nunca são descartados.
+static var _materials: Dictionary[Array, StandardMaterial3D] = {}
+
 var item: PlacedItem
 
 var _model: Node3D
@@ -57,27 +60,38 @@ func _add_model(ghost: bool) -> void:
 
 
 func _dress(ghost: bool, refused: bool) -> void:
-	var color := item.data.color_at(item.color)
 	for mesh in _meshes():
 		for surface in mesh.mesh.get_surface_count():
-			var material: StandardMaterial3D = mesh.mesh.surface_get_material(surface).duplicate()
-			var part := material.resource_name
-			if part in item.data.painted_materials:
-				material.albedo_color = color
-			elif part in item.data.darker_materials:
-				material.albedo_color = color * ItemData.DARKER
-			if refused:
-				material.albedo_color = REFUSED_COLOR
-			if ghost:
-				material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-				material.albedo_color.a = GHOST_ALPHA
-			elif part in LAMP_MATERIALS and item.data.has_light() and item.light_on:
-				material.emission_enabled = true
-				material.emission = color if part == "bulb" else item.data.light_color
-				material.emission_energy_multiplier = LAMP_GLOW
-			mesh.set_surface_override_material(surface, material)
+			var original: StandardMaterial3D = mesh.mesh.surface_get_material(surface)
+			mesh.set_surface_override_material(surface, _shared_material(original, ghost, refused))
 		if ghost:
 			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func _shared_material(original: StandardMaterial3D, ghost: bool, refused: bool) -> StandardMaterial3D:
+	var key := [original, item.data, _look]
+	if not key in _materials:
+		_materials[key] = _painted(original.duplicate(), ghost, refused)
+	return _materials[key]
+
+
+func _painted(material: StandardMaterial3D, ghost: bool, refused: bool) -> StandardMaterial3D:
+	var part := material.resource_name
+	var color := item.data.color_at(item.color)
+	if part in item.data.painted_materials:
+		material.albedo_color = color
+	elif part in item.data.darker_materials:
+		material.albedo_color = color * ItemData.DARKER
+	if refused:
+		material.albedo_color = REFUSED_COLOR
+	if ghost:
+		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		material.albedo_color.a = GHOST_ALPHA
+	elif part in LAMP_MATERIALS and item.data.has_light() and item.light_on:
+		material.emission_enabled = true
+		material.emission = color if part == "bulb" else item.data.light_color
+		material.emission_energy_multiplier = LAMP_GLOW
+	return material
 
 
 func _meshes() -> Array[MeshInstance3D]:
