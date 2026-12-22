@@ -6,12 +6,14 @@ signal list_changed
 const FOLDER := "user://saves"
 const FAILED := "Não foi possível salvar agora. Use Exportar para garantir."
 const NOT_FOUND := "Esse cantinho não foi encontrado."
+const CHANGED_ELSEWHERE := "Este cantinho foi alterado em outra aba."
 const NEW_TITLE := "Novo cantinho"
 
 ## Falso quando o navegador não deixa guardar nada, como em algumas janelas anônimas.
 var can_store := true
 
 var _has_changes := false
+var _tabs := TabSync.new()
 
 @onready var _autosave := Timer.new()
 
@@ -22,9 +24,10 @@ func _ready() -> void:
 	_autosave.timeout.connect(save_now)
 	add_child(_autosave)
 	can_store = OS.is_userfs_persistent() and DirAccess.make_dir_recursive_absolute(FOLDER) == OK
-	_open_last_room()
 	Room.layout_changed.connect(_save_soon)
 	Room.ambience_changed.connect(_save_soon)
+	_tabs.received.connect(_follow_other_tab)
+	_open_last_room()
 
 
 func _open_last_room() -> void:
@@ -51,7 +54,8 @@ func list() -> Array[RoomFile]:
 func create(title := NEW_TITLE) -> void:
 	save_now()
 	Room.open(PlacedItem.new_id(), title)
-	_after_opening()
+	_remember_open_room()
+	save_now()
 
 
 func open(id: String, warn := true) -> bool:
@@ -73,6 +77,7 @@ func import_text(text: String) -> void:
 		return
 	save_now()
 	file.id = PlacedItem.new_id()
+	_write(file)
 	_show(file)
 	match file.removed:
 		0: Room.notice.emit("Cantinho importado!")
@@ -110,6 +115,7 @@ func remove(id: String) -> void:
 	if id == Room.id:
 		_has_changes = false
 	DirAccess.remove_absolute(_path(id))
+	_tabs.announce(id, "")
 	if id == Room.id:
 		Room.id = ""
 		_open_last_room()
@@ -132,14 +138,24 @@ func _save_soon() -> void:
 
 func _show(file: RoomFile) -> void:
 	Room.open(file.id, file.title, file.layout, file.hour, file.weather)
-	_after_opening()
+	_has_changes = false
+	_remember_open_room()
 
 
-func _after_opening() -> void:
+func _remember_open_room() -> void:
 	Settings.last_room = Room.id
 	Settings.save()
-	if can_store:
-		_store(Room.id, export_text())
+	list_changed.emit()
+
+
+func _follow_other_tab(id: String, text: String) -> void:
+	if text.is_empty():
+		DirAccess.remove_absolute(_path(id))
+	else:
+		_write_text(id, text)
+		if id == Room.id and not Room.is_dragging():
+			_show(RoomFile.read(text))
+			Room.notice.emit(CHANGED_ELSEWHERE)
 	list_changed.emit()
 
 
@@ -152,6 +168,12 @@ func _write(file: RoomFile) -> void:
 
 
 func _store(id: String, text: String) -> void:
+	if can_store:
+		_write_text(id, text)
+		_tabs.announce(id, text)
+
+
+func _write_text(id: String, text: String) -> void:
 	var file := FileAccess.open(_path(id), FileAccess.WRITE)
 	if file == null or not file.store_string(text):
 		Room.notice.emit(FAILED)
