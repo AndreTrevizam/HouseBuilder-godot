@@ -53,12 +53,13 @@ func confirm_placing() -> bool:
 		Room.notice.emit(_missing_spot_hint(placing.data))
 		return false
 	var item := placing
-	if not Room.edit(func(layout: RoomLayout) -> String: return RoomEdits.add(layout, item)):
-		return false
+	placing = null
+	var was_added := Room.edit(func(layout: RoomLayout) -> String: return RoomEdits.add(layout, item))
 	placing = item.copy()
-	placing.id = PlacedItem.new_id()
+	if was_added:
+		placing.id = PlacedItem.new_id()
 	changed.emit()
-	return true
+	return was_added
 
 
 func confirm_placing_and_select() -> void:

@@ -15,6 +15,12 @@ var free_width := 1280.0:
 		free_width = value
 		_fit_width()
 
+## Na tela pequena o painel aberto fica no lugar da barra.
+var is_covered := false:
+	set(value):
+		is_covered = value
+		refresh()
+
 var _shown_palette: Palette
 
 
@@ -35,7 +41,7 @@ func _ready() -> void:
 func refresh() -> void:
 	var is_placing := Builder.placing != null
 	var item := Builder.placing if is_placing else Builder.selected()
-	visible = item != null
+	visible = item != null and not is_covered
 	if item == null:
 		return
 	var data := item.data

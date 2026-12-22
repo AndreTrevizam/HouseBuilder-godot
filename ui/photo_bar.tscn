@@ -30,6 +30,7 @@ theme_type_variation = &"CardName"
 [node name="Hour" type="HSlider" parent="Groups/Adjustments/HourGroup"]
 custom_minimum_size = Vector2(130, 44)
 size_flags_horizontal = 3
+size_flags_vertical = 4
 tooltip_text = "Hora"
 script = ExtResource("2")
 

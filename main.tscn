@@ -40,6 +40,7 @@ visible = false
 [node name="Effect" type="ColorRect" parent="PhotoFilter"]
 mouse_filter = 2
 material = SubResource("filter")
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -52,6 +53,7 @@ layer = 2
 [node name="Flash" type="ColorRect" parent="Interface"]
 visible = false
 mouse_filter = 2
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

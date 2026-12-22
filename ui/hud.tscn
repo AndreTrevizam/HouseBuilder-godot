@@ -26,6 +26,7 @@ allow_unpress = true
 
 [node name="Hud" type="Control"]
 mouse_filter = 2
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -34,6 +35,7 @@ script = ExtResource("1")
 [node name="Building" type="Control" parent="."]
 unique_name_in_owner = true
 mouse_filter = 2
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -41,6 +43,7 @@ anchor_bottom = 1.0
 [node name="TopBar" type="PanelContainer" parent="Building"]
 unique_name_in_owner = true
 theme_type_variation = &"BarPanel"
+layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_left = 12.0
@@ -49,6 +52,7 @@ offset_right = -12.0
 offset_bottom = 76.0
 
 [node name="Row" type="HBoxContainer" parent="Building/TopBar"]
+unique_name_in_owner = true
 
 [node name="Brand" type="HBoxContainer" parent="Building/TopBar/Row"]
 unique_name_in_owner = true
@@ -129,6 +133,7 @@ tooltip_text = "Foto"
 unique_name_in_owner = true
 visible = false
 theme_type_variation = &"WarningPanel"
+layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -140,6 +145,7 @@ text = "Seu navegador não está salvando. Use Exportar para não perder seu can
 
 [node name="Toolbar" parent="Building" instance=ExtResource("10")]
 unique_name_in_owner = true
+layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -185,24 +191,28 @@ mouse_filter = 1
 
 [node name="Catálogo" parent="Building/Panel/Lines/Pages" instance=ExtResource("13")]
 visible = false
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="Cômodo" parent="Building/Panel/Lines/Pages" instance=ExtResource("14")]
 visible = false
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="Ambiente" parent="Building/Panel/Lines/Pages" instance=ExtResource("15")]
 visible = false
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="Meus cantinhos" parent="Building/Panel/Lines/Pages" instance=ExtResource("16")]
 visible = false
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -211,6 +221,7 @@ anchor_bottom = 1.0
 unique_name_in_owner = true
 visible = false
 mouse_filter = 2
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -219,6 +230,7 @@ anchor_bottom = 1.0
 unique_name_in_owner = true
 mouse_filter = 2
 theme_type_variation = &"HintPanel"
+layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -232,6 +244,7 @@ theme_override_colors/font_color = Color(1, 0.973, 0.933, 1)
 
 [node name="Joystick" parent="Photographing" instance=ExtResource("17")]
 unique_name_in_owner = true
+layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -243,6 +256,7 @@ grow_vertical = 0
 
 [node name="PhotoBar" parent="Photographing" instance=ExtResource("18")]
 unique_name_in_owner = true
+layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -254,11 +268,18 @@ grow_vertical = 0
 
 [node name="PhotoPreview" parent="." instance=ExtResource("19")]
 unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 
 [node name="Toast" type="PanelContainer" parent="."]
+unique_name_in_owner = true
 visible = false
 mouse_filter = 2
 theme_type_variation = &"ToastPanel"
+layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
