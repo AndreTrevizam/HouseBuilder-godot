@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/tela.tres" id="1_1eogj"]
+[ext_resource type="PackedScene" path="res://furniture/models/notebook.glb" id="2_7t50x"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_uomhn"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/notebook.png" id="4_mhfej"]
+
+[resource]
+script = ExtResource("3_uomhn")
+id = "notebook"
+name = "Notebook"
+rooms = PackedStringArray("escritorio", "quarto")
+functions = PackedStringArray("decoracao")
+attachment = 2
+size = Vector3(0.34, 0.21, 0.31)
+scene = ExtResource("2_7t50x")
+thumbnail = ExtResource("4_mhfej")
+palette = ExtResource("1_1eogj")
+painted_materials = PackedStringArray("metalDark")

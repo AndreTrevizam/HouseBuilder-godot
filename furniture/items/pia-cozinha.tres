@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/madeira.tres" id="1_22tn1"]
+[ext_resource type="PackedScene" path="res://furniture/models/pia-cozinha.glb" id="2_yfgud"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_31q6y"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/pia-cozinha.png" id="4_lkcu6"]
+
+[resource]
+script = ExtResource("3_31q6y")
+id = "pia-cozinha"
+name = "Pia de cozinha"
+rooms = PackedStringArray("cozinha")
+functions = PackedStringArray("armazenamento")
+size = Vector3(0.86, 0.98, 0.9)
+scene = ExtResource("2_yfgud")
+thumbnail = ExtResource("4_lkcu6")
+palette = ExtResource("1_22tn1")
+painted_materials = PackedStringArray("wood")
+darker_materials = PackedStringArray("woodDark")

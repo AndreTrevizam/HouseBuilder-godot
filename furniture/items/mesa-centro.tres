@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/madeira.tres" id="1_u6nfy"]
+[ext_resource type="PackedScene" path="res://furniture/models/mesa-centro.glb" id="2_cdxif"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_yi1jp"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/mesa-centro.png" id="4_o670g"]
+
+[resource]
+script = ExtResource("3_yi1jp")
+id = "mesa-centro"
+name = "Mesa de centro"
+rooms = PackedStringArray("sala")
+functions = PackedStringArray("superficies")
+size = Vector3(1.32, 0.46, 0.8)
+scene = ExtResource("2_cdxif")
+thumbnail = ExtResource("4_o670g")
+palette = ExtResource("1_u6nfy")
+painted_materials = PackedStringArray("wood")
+darker_materials = PackedStringArray("woodDark")
+top_size = Vector2(1.25, 0.75)
+top_height = 0.46

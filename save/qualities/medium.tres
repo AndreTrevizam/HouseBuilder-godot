@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Quality" format=3]
+
+[ext_resource type="Script" path="res://save/quality.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "medium"
+name = "Média"
+max_fps = 60
+max_pixel_ratio = 1.5
+shadow_size = 2048
+lamps = 5
+particles = 1000
+msaa = 2

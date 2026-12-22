@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeatherData" format=3]
+
+[ext_resource type="Texture2D" path="res://ui/icons/weather_rain.svg" id="1_xx4uk"]
+[ext_resource type="Script" path="res://environment/weather_data.gd" id="2_qfxt4"]
+
+[resource]
+script = ExtResource("2_qfxt4")
+id = "rain"
+name = "Chuva"
+icon = ExtResource("1_xx4uk")
+sunlight = 0.35
+clouds = 8
+falling = 1
+rain_volume = 0.6
+wind_volume = 0.1

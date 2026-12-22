@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeatherData" format=3]
+
+[ext_resource type="Texture2D" path="res://ui/icons/weather_snow.svg" id="1_fktfq"]
+[ext_resource type="Script" path="res://environment/weather_data.gd" id="2_qpc0r"]
+
+[resource]
+script = ExtResource("2_qpc0r")
+id = "snow"
+name = "Neve"
+icon = ExtResource("1_fktfq")
+sunlight = 0.6
+clouds = 7
+falling = 2
+wind_volume = 0.3

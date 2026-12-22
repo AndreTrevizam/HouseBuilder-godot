@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/save_row.gd" id="1"]
+
+[node name="SaveRow" type="PanelContainer"]
+mouse_filter = 1
+theme_type_variation = &"RowPanel"
+script = ExtResource("1")
+
+[node name="Lines" type="VBoxContainer" parent="."]
+mouse_filter = 1
+
+[node name="Title" type="Label" parent="Lines"]
+unique_name_in_owner = true
+theme_type_variation = &"Strong"
+text_overrun_behavior = 3
+
+[node name="Date" type="Label" parent="Lines"]
+unique_name_in_owner = true
+theme_type_variation = &"Soft"
+
+[node name="Actions" type="HFlowContainer" parent="Lines"]
+unique_name_in_owner = true
+visible = true
+mouse_filter = 1
+
+[node name="Open" type="Button" parent="Lines/Actions"]
+unique_name_in_owner = true
+mouse_filter = 1
+custom_minimum_size = Vector2(0, 44)
+text = "Abrir"
+theme_type_variation = &"PrimaryButton"
+
+[node name="Rename" type="Button" parent="Lines/Actions"]
+unique_name_in_owner = true
+mouse_filter = 1
+custom_minimum_size = Vector2(0, 44)
+text = "Renomear"
+
+[node name="Duplicate" type="Button" parent="Lines/Actions"]
+unique_name_in_owner = true
+mouse_filter = 1
+custom_minimum_size = Vector2(0, 44)
+text = "Duplicar"
+
+[node name="Remove" type="Button" parent="Lines/Actions"]
+unique_name_in_owner = true
+mouse_filter = 1
+custom_minimum_size = Vector2(0, 44)
+text = "Apagar"
+
+[node name="Renaming" type="HBoxContainer" parent="Lines"]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 1
+
+[node name="NewTitle" type="LineEdit" parent="Lines/Renaming"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+placeholder_text = "Novo nome"
+max_length = 60
+
+[node name="SaveTitle" type="Button" parent="Lines/Renaming"]
+unique_name_in_owner = true
+mouse_filter = 1
+custom_minimum_size = Vector2(0, 44)
+text = "Salvar"
+theme_type_variation = &"PrimaryButton"
+
+[node name="Confirming" type="HFlowContainer" parent="Lines"]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 1
+
+[node name="Question" type="Label" parent="Lines/Confirming"]
+text = "Apagar de vez?"
+
+[node name="ConfirmRemove" type="Button" parent="Lines/Confirming"]
+unique_name_in_owner = true
+mouse_filter = 1
+custom_minimum_size = Vector2(0, 44)
+text = "Sim, apagar"
+theme_type_variation = &"DangerButton"
+
+[node name="KeepSave" type="Button" parent="Lines/Confirming"]
+unique_name_in_owner = true
+mouse_filter = 1
+custom_minimum_size = Vector2(0, 44)
+text = "Não"

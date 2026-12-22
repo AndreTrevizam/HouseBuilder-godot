@@ -1,0 +1,235 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="wire"]
+resource_name = "wire"
+albedo_color = Color(0.302, 0.29, 0.271, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="bulb"]
+resource_name = "bulb"
+albedo_color = Color(1.0, 0.851, 0.627, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = SubResource("wire")
+size = Vector3(0.174052, 0.012, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = SubResource("wire")
+size = Vector3(0.170154, 0.012, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = SubResource("wire")
+size = Vector3(0.167169, 0.012, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = SubResource("wire")
+size = Vector3(0.165148, 0.012, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+material = SubResource("wire")
+size = Vector3(0.164128, 0.012, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = SubResource("wire")
+size = Vector3(0.164128, 0.012, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+material = SubResource("wire")
+size = Vector3(0.165148, 0.012, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+material = SubResource("wire")
+size = Vector3(0.167169, 0.012, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+material = SubResource("wire")
+size = Vector3(0.170154, 0.012, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+material = SubResource("wire")
+size = Vector3(0.174052, 0.012, 0.012)
+
+[sub_resource type="SphereMesh" id="SphereMesh_11"]
+material = SubResource("bulb")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_12"]
+material = SubResource("bulb")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_13"]
+material = SubResource("bulb")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_14"]
+material = SubResource("bulb")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_15"]
+material = SubResource("bulb")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_16"]
+material = SubResource("bulb")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_17"]
+material = SubResource("bulb")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_18"]
+material = SubResource("bulb")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_19"]
+material = SubResource("bulb")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_20"]
+material = SubResource("bulb")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_21"]
+material = SubResource("bulb")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[node name="Varal" type="Node3D"]
+
+[node name="Wire1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.94089, 0.33872, 0, -0.33872, 0.94089, 0, 0, 0, 1, -0.72, 0.2712, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_1")
+
+[node name="Wire2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.96296, 0.26963, 0, -0.26963, 0.96296, 0, 0, 0, 1, -0.56, 0.22, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_2")
+
+[node name="Wire3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.98058, 0.19612, 0, -0.19612, 0.98058, 0, 0, 0, 1, -0.4, 0.1816, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_3")
+
+[node name="Wire4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.99288, 0.11915, 0, -0.11915, 0.99288, 0, 0, 0, 1, -0.24, 0.156, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_4")
+
+[node name="Wire5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9992, 0.03997, 0, -0.03997, 0.9992, 0, 0, 0, 1, -0.08, 0.1432, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_5")
+
+[node name="Wire6" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9992, -0.03997, 0, 0.03997, 0.9992, 0, 0, 0, 1, 0.08, 0.1432, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_6")
+
+[node name="Wire7" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.99288, -0.11915, 0, 0.11915, 0.99288, 0, 0, 0, 1, 0.24, 0.156, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_7")
+
+[node name="Wire8" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.98058, -0.19612, 0, 0.19612, 0.98058, 0, 0, 0, 1, 0.4, 0.1816, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_8")
+
+[node name="Wire9" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.96296, -0.26963, 0, 0.26963, 0.96296, 0, 0, 0, 1, 0.56, 0.22, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_9")
+
+[node name="Wire10" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.94089, -0.33872, 0, 0.33872, 0.94089, 0, 0, 0, 1, 0.72, 0.2712, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_10")
+
+[node name="Bulb1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.27, 0.01)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_11")
+
+[node name="Bulb2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64, 0.2124, 0.01)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_12")
+
+[node name="Bulb3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.1676, 0.01)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_13")
+
+[node name="Bulb4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.1356, 0.01)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_14")
+
+[node name="Bulb5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.1164, 0.01)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_15")
+
+[node name="Bulb6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0.01)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_16")
+
+[node name="Bulb7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.1164, 0.01)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_17")
+
+[node name="Bulb8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.1356, 0.01)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_18")
+
+[node name="Bulb9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 0.1676, 0.01)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_19")
+
+[node name="Bulb10" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.2124, 0.01)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_20")
+
+[node name="Bulb11" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.27, 0.01)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_21")

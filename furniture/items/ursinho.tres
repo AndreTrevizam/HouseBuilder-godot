@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/pelucia.tres" id="1_kj3oy"]
+[ext_resource type="PackedScene" path="res://furniture/models/ursinho.glb" id="2_ou4pr"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_3kesc"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/ursinho.png" id="4_eylow"]
+
+[resource]
+script = ExtResource("3_3kesc")
+id = "ursinho"
+name = "Ursinho de pelúcia"
+rooms = PackedStringArray("quarto")
+functions = PackedStringArray("decoracao")
+attachment = 2
+size = Vector3(0.39, 0.45, 0.25)
+scene = ExtResource("2_ou4pr")
+thumbnail = ExtResource("4_eylow")
+palette = ExtResource("1_kj3oy")
+painted_materials = PackedStringArray("fur")

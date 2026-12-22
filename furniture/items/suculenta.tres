@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/vaso.tres" id="1_agscn"]
+[ext_resource type="PackedScene" path="res://furniture/models/suculenta.glb" id="2_0nqod"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_xm0y3"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/suculenta.png" id="4_g40j5"]
+
+[resource]
+script = ExtResource("3_xm0y3")
+id = "suculenta"
+name = "Suculenta"
+rooms = PackedStringArray("sala", "cozinha", "escritorio", "banheiro")
+functions = PackedStringArray("plantas")
+attachment = 2
+size = Vector3(0.2, 0.29, 0.17)
+scene = ExtResource("2_0nqod")
+thumbnail = ExtResource("4_g40j5")
+palette = ExtResource("1_agscn")
+painted_materials = PackedStringArray("wood")

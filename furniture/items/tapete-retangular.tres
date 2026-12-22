@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/tapete.tres" id="1_lw57i"]
+[ext_resource type="PackedScene" path="res://furniture/models/tapete-retangular.glb" id="2_jg8ox"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_wcjkn"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/tapete-retangular.png" id="4_hncsr"]
+
+[resource]
+script = ExtResource("3_wcjkn")
+id = "tapete-retangular"
+name = "Tapete retangular"
+rooms = PackedStringArray("sala", "quarto", "escritorio")
+functions = PackedStringArray("tapetes")
+attachment = 1
+size = Vector3(2.2, 0.02, 1.29)
+scene = ExtResource("2_jg8ox")
+thumbnail = ExtResource("4_hncsr")
+palette = ExtResource("1_lw57i")
+painted_materials = PackedStringArray("carpet")
+darker_materials = PackedStringArray("carpetDarker")

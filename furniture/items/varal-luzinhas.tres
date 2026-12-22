@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/luzinhas.tres" id="1_7t711"]
+[ext_resource type="PackedScene" path="res://furniture/models/varal-luzinhas.tscn" id="2_5wjre"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_535el"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/varal-luzinhas.svg" id="4_461ni"]
+
+[resource]
+script = ExtResource("3_535el")
+id = "varal-luzinhas"
+name = "Varal de luzinhas"
+rooms = PackedStringArray("quarto", "sala", "externo")
+functions = PackedStringArray("iluminacao", "decoracao")
+attachment = 3
+size = Vector3(1.6, 0.3, 0.06)
+scene = ExtResource("2_5wjre")
+thumbnail = ExtResource("4_461ni")
+palette = ExtResource("1_7t711")
+painted_materials = PackedStringArray("bulb")
+light_energy = 1.0
+light_range = 3.0
+light_height = 0.15
+light_color = Color(1, 0.8901961, 0.65882355, 1)

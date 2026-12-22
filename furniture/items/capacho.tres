@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/madeira.tres" id="1_fwj0n"]
+[ext_resource type="PackedScene" path="res://furniture/models/capacho.glb" id="2_ebdt8"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_1vpbw"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/capacho.png" id="4_e1fos"]
+
+[resource]
+script = ExtResource("3_1vpbw")
+id = "capacho"
+name = "Capacho"
+rooms = PackedStringArray("externo", "banheiro")
+functions = PackedStringArray("tapetes")
+attachment = 1
+size = Vector3(0.86, 0.02, 0.47)
+scene = ExtResource("2_ebdt8")
+thumbnail = ExtResource("4_e1fos")
+palette = ExtResource("1_fwj0n")
+painted_materials = PackedStringArray("wood")
+darker_materials = PackedStringArray("woodDark")

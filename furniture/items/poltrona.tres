@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/tecido.tres" id="1_qwjom"]
+[ext_resource type="PackedScene" path="res://furniture/models/poltrona.glb" id="2_o22ck"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_w3qlr"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/poltrona.png" id="4_bledj"]
+
+[resource]
+script = ExtResource("3_w3qlr")
+id = "poltrona"
+name = "Poltrona"
+rooms = PackedStringArray("sala", "quarto")
+functions = PackedStringArray("assentos")
+size = Vector3(0.98, 0.92, 0.82)
+scene = ExtResource("2_o22ck")
+thumbnail = ExtResource("4_bledj")
+palette = ExtResource("1_qwjom")
+painted_materials = PackedStringArray("carpet", "carpetBlue")

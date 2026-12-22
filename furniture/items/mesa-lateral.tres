@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/madeira.tres" id="1_7ch30"]
+[ext_resource type="PackedScene" path="res://furniture/models/mesa-lateral.glb" id="2_1ffo3"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_c3cj7"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/mesa-lateral.png" id="4_xcb1t"]
+
+[resource]
+script = ExtResource("3_c3cj7")
+id = "mesa-lateral"
+name = "Mesa lateral"
+rooms = PackedStringArray("sala", "quarto")
+functions = PackedStringArray("superficies", "armazenamento")
+size = Vector3(0.53, 0.53, 0.43)
+scene = ExtResource("2_1ffo3")
+thumbnail = ExtResource("4_xcb1t")
+palette = ExtResource("1_7ch30")
+painted_materials = PackedStringArray("wood")
+darker_materials = PackedStringArray("woodDark")
+top_size = Vector2(0.5, 0.4)
+top_height = 0.53

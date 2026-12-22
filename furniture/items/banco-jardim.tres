@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/madeira.tres" id="1_3j82f"]
+[ext_resource type="PackedScene" path="res://furniture/models/banco-jardim.glb" id="2_c7j1x"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_mlnb4"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/banco-jardim.png" id="4_l53qs"]
+
+[resource]
+script = ExtResource("3_mlnb4")
+id = "banco-jardim"
+name = "Banco de jardim"
+rooms = PackedStringArray("externo")
+functions = PackedStringArray("assentos")
+size = Vector3(0.8, 0.92, 0.4)
+scene = ExtResource("2_c7j1x")
+thumbnail = ExtResource("4_l53qs")
+palette = ExtResource("1_3j82f")
+painted_materials = PackedStringArray("wood")
+darker_materials = PackedStringArray("woodDark")

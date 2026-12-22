@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/item_toolbar.gd" id="1"]
+[ext_resource type="Texture2D" path="res://ui/icons/rotate_left.svg" id="2"]
+[ext_resource type="Texture2D" path="res://ui/icons/rotate_right.svg" id="3"]
+[ext_resource type="Texture2D" path="res://ui/icons/bulb.svg" id="4"]
+[ext_resource type="Texture2D" path="res://ui/icons/grid.svg" id="5"]
+[ext_resource type="Texture2D" path="res://ui/icons/copy.svg" id="6"]
+[ext_resource type="Texture2D" path="res://ui/icons/trash.svg" id="7"]
+[ext_resource type="Texture2D" path="res://ui/icons/close.svg" id="8"]
+[ext_resource type="Texture2D" path="res://ui/icons/check.svg" id="9"]
+
+[node name="ItemToolbar" type="VBoxContainer"]
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Hint" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+mouse_filter = 2
+size_flags_horizontal = 4
+theme_type_variation = &"HintPanel"
+
+[node name="Text" type="Label" parent="Hint"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(1, 0.973, 0.933, 1)
+
+[node name="Bar" type="PanelContainer" parent="."]
+size_flags_horizontal = 4
+theme_type_variation = &"BarPanel"
+
+[node name="Tools" type="HFlowContainer" parent="Bar"]
+unique_name_in_owner = true
+mouse_filter = 1
+alignment = 1
+
+[node name="Title" type="Label" parent="Bar/Tools"]
+unique_name_in_owner = true
+theme_type_variation = &"Strong"
+size_flags_vertical = 4
+
+[node name="TurnLeft" type="Button" parent="Bar/Tools"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+theme_type_variation = &"IconButton"
+icon = ExtResource("2")
+tooltip_text = "Girar para a esquerda (Shift+R)"
+
+[node name="TurnRight" type="Button" parent="Bar/Tools"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+theme_type_variation = &"IconButton"
+icon = ExtResource("3")
+tooltip_text = "Girar para a direita (R)"
+
+[node name="Swatches" type="HBoxContainer" parent="Bar/Tools"]
+unique_name_in_owner = true
+theme_override_constants/separation = 0
+
+[node name="Light" type="Button" parent="Bar/Tools"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+theme_type_variation = &"IconButton"
+icon = ExtResource("4")
+tooltip_text = "Luz"
+toggle_mode = true
+
+[node name="Fine" type="Button" parent="Bar/Tools"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+theme_type_variation = &"IconButton"
+icon = ExtResource("5")
+tooltip_text = "Ajuste fino (segure Alt)"
+toggle_mode = true
+
+[node name="Separator" type="VSeparator" parent="Bar/Tools"]
+
+[node name="Duplicate" type="Button" parent="Bar/Tools"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+theme_type_variation = &"IconButton"
+icon = ExtResource("6")
+tooltip_text = "Duplicar (Ctrl+D)"
+
+[node name="Remove" type="Button" parent="Bar/Tools"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+theme_type_variation = &"IconButton"
+icon = ExtResource("7")
+tooltip_text = "Apagar (Delete)"
+
+[node name="Cancel" type="Button" parent="Bar/Tools"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+theme_type_variation = &"IconButton"
+icon = ExtResource("8")
+tooltip_text = "Cancelar (Esc)"
+
+[node name="Confirm" type="Button" parent="Bar/Tools"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+theme_type_variation = &"ConfirmButton"
+icon = ExtResource("9")
+tooltip_text = "Colocar aqui"

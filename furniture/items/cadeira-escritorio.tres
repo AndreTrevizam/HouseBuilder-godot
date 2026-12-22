@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/tecido.tres" id="1_ufvpp"]
+[ext_resource type="PackedScene" path="res://furniture/models/cadeira-escritorio.glb" id="2_f4eft"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_u6vtk"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/cadeira-escritorio.png" id="4_7i6p8"]
+
+[resource]
+script = ExtResource("3_u6vtk")
+id = "cadeira-escritorio"
+name = "Cadeira de escritório"
+rooms = PackedStringArray("escritorio")
+functions = PackedStringArray("assentos")
+size = Vector3(0.67, 1.22, 0.63)
+scene = ExtResource("2_f4eft")
+thumbnail = ExtResource("4_7i6p8")
+palette = ExtResource("1_ufvpp")
+painted_materials = PackedStringArray("carpet", "carpetBlue")

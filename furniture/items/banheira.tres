@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/ceramica.tres" id="1_10x0j"]
+[ext_resource type="PackedScene" path="res://furniture/models/banheira.glb" id="2_32gpk"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_tq578"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/banheira.png" id="4_p1nn3"]
+
+[resource]
+script = ExtResource("3_tq578")
+id = "banheira"
+name = "Banheira"
+rooms = PackedStringArray("banheiro")
+functions = PackedStringArray("decoracao")
+size = Vector3(1.79, 0.63, 0.84)
+scene = ExtResource("2_32gpk")
+thumbnail = ExtResource("4_p1nn3")
+palette = ExtResource("1_10x0j")
+painted_materials = PackedStringArray("carpetWhite")

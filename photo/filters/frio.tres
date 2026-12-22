@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PhotoFilter" format=3]
+
+[ext_resource type="Script" path="res://photo/photo_filter.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Frio"
+hue = -0.08
+saturation = -0.1
+brightness = 0.03

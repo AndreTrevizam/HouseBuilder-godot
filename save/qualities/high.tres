@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Quality" format=3]
+
+[ext_resource type="Script" path="res://save/quality.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "high"
+name = "Alta"
+max_fps = 60
+max_pixel_ratio = 2.0
+shadow_size = 2048
+lamps = 6
+particles = 2000
+msaa = 2

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeatherData" format=3]
+
+[ext_resource type="Texture2D" path="res://ui/icons/weather_clear.svg" id="1_o7hei"]
+[ext_resource type="Script" path="res://environment/weather_data.gd" id="2_l7mqu"]
+
+[resource]
+script = ExtResource("2_l7mqu")
+id = "clear"
+name = "Limpo"
+icon = ExtResource("1_o7hei")
+clouds = 2
+wind_volume = 0.1
+birds_sing = true
+crickets_sing = true

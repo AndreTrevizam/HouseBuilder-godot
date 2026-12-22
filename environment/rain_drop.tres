@@ -1,0 +1,10 @@
+[gd_resource type="BoxMesh" format=3]
+
+[ext_resource type="Shader" path="res://environment/rain.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="material"]
+shader = ExtResource("1")
+
+[resource]
+material = SubResource("material")
+size = Vector3(0.012, 0.32, 0.012)

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/esquadria.tres" id="1_f0dpv"]
+[ext_resource type="PackedScene" path="res://furniture/models/janela-grande.tscn" id="2_88pwc"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_p16us"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/janela-grande.svg" id="4_cfrwl"]
+
+[resource]
+script = ExtResource("3_p16us")
+id = "janela-grande"
+name = "Janela grande"
+rooms = PackedStringArray("sala", "quarto", "externo")
+functions = PackedStringArray("portas-janelas")
+attachment = 5
+size = Vector3(2, 1.4, 0.15)
+scene = ExtResource("2_88pwc")
+thumbnail = ExtResource("4_cfrwl")
+palette = ExtResource("1_f0dpv")
+painted_materials = PackedStringArray("body")

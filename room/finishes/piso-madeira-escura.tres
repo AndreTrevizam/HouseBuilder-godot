@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SurfaceFinish" format=3]
+
+[ext_resource type="Texture2D" path="res://room/textures/piso-madeira-escura.png" id="1_dkg7f"]
+[ext_resource type="Script" path="res://room/surface_finish.gd" id="2_oti82"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pyvlc"]
+albedo_texture = ExtResource("1_dkg7f")
+roughness = 0.92
+texture_filter = 5
+
+[resource]
+script = ExtResource("2_oti82")
+id = "piso-madeira-escura"
+name = "Madeira escura"
+place = 1
+material = SubResource("StandardMaterial3D_pyvlc")

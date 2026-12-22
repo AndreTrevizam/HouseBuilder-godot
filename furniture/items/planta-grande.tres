@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/vaso.tres" id="1_4oiqm"]
+[ext_resource type="PackedScene" path="res://furniture/models/planta-grande.glb" id="2_p66n7"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_nqvii"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/planta-grande.png" id="4_53rsn"]
+
+[resource]
+script = ExtResource("3_nqvii")
+id = "planta-grande"
+name = "Planta grande"
+rooms = PackedStringArray("sala", "externo")
+functions = PackedStringArray("plantas", "decoracao")
+size = Vector3(0.42, 1.31, 0.48)
+scene = ExtResource("2_p66n7")
+thumbnail = ExtResource("4_53rsn")
+palette = ExtResource("1_4oiqm")
+painted_materials = PackedStringArray("wood")

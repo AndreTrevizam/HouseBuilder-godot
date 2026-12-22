@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SurfaceFinish" format=3]
+
+[ext_resource type="Script" path="res://room/surface_finish.gd" id="1_s4nf7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_it7gb"]
+albedo_color = Color(0.8117647, 0.7647059, 0.8862745, 1)
+roughness = 0.92
+
+[resource]
+script = ExtResource("1_s4nf7")
+id = "parede-lavanda"
+name = "Lavanda"
+material = SubResource("StandardMaterial3D_it7gb")

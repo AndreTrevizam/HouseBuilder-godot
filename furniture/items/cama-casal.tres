@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/tecido.tres" id="1_hdnp2"]
+[ext_resource type="PackedScene" path="res://furniture/models/cama-casal.glb" id="2_surec"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_a646k"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/cama-casal.png" id="4_k1vna"]
+
+[resource]
+script = ExtResource("3_a646k")
+id = "cama-casal"
+name = "Cama de casal"
+rooms = PackedStringArray("quarto")
+functions = PackedStringArray("assentos")
+size = Vector3(1.91, 0.75, 2.25)
+scene = ExtResource("2_surec")
+thumbnail = ExtResource("4_k1vna")
+palette = ExtResource("1_hdnp2")
+painted_materials = PackedStringArray("carpet", "carpetBlue")
+top_size = Vector2(1.7, 1.8)
+top_height = 0.52

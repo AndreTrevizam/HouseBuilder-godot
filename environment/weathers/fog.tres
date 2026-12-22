@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeatherData" format=3]
+
+[ext_resource type="Texture2D" path="res://ui/icons/weather_fog.svg" id="1_gn1be"]
+[ext_resource type="Script" path="res://environment/weather_data.gd" id="2_clpcr"]
+
+[resource]
+script = ExtResource("2_clpcr")
+id = "fog"
+name = "Neblina"
+icon = ExtResource("1_gn1be")
+sunlight = 0.45
+has_fog = true
+wind_volume = 0.3
+crickets_sing = true

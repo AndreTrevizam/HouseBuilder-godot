@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/tela.tres" id="1_uey4g"]
+[ext_resource type="PackedScene" path="res://furniture/models/televisao.glb" id="2_il4td"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_506e0"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/televisao.png" id="4_iqpfq"]
+
+[resource]
+script = ExtResource("3_506e0")
+id = "televisao"
+name = "Televisão"
+rooms = PackedStringArray("sala", "quarto")
+functions = PackedStringArray("decoracao")
+attachment = 2
+size = Vector3(1.37, 0.91, 0.26)
+scene = ExtResource("2_il4td")
+thumbnail = ExtResource("4_iqpfq")
+palette = ExtResource("1_uey4g")
+painted_materials = PackedStringArray("metalDark")

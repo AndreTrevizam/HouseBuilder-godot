@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://furniture/furniture_view.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://furniture/outline.res" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="line"]
+shading_mode = 0
+albedo_color = Color(0.914, 0.635, 0.231, 1)
+
+[node name="FurnitureView" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Outline" type="MeshInstance3D" parent="."]
+visible = false
+material_override = SubResource("line")
+cast_shadow = 0
+mesh = ExtResource("2")

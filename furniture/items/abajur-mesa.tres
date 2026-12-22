@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/luminaria.tres" id="1_j0dpk"]
+[ext_resource type="PackedScene" path="res://furniture/models/abajur-mesa.glb" id="2_352a1"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_4mytf"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/abajur-mesa.png" id="4_phurj"]
+
+[resource]
+script = ExtResource("3_4mytf")
+id = "abajur-mesa"
+name = "Abajur de mesa"
+rooms = PackedStringArray("quarto", "sala", "escritorio")
+functions = PackedStringArray("iluminacao")
+attachment = 2
+size = Vector3(0.3, 0.63, 0.35)
+scene = ExtResource("2_352a1")
+thumbnail = ExtResource("4_phurj")
+palette = ExtResource("1_j0dpk")
+painted_materials = PackedStringArray("metal")
+light_energy = 2.0
+light_range = 3.5
+light_height = 0.45

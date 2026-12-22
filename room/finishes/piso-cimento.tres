@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SurfaceFinish" format=3]
+
+[ext_resource type="Script" path="res://room/surface_finish.gd" id="1_32kuf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tgjo2"]
+albedo_color = Color(0.78431374, 0.76862746, 0.7411765, 1)
+roughness = 0.92
+
+[resource]
+script = ExtResource("1_32kuf")
+id = "piso-cimento"
+name = "Cimento queimado"
+place = 1
+material = SubResource("StandardMaterial3D_tgjo2")

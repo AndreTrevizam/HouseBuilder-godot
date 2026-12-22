@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/madeira.tres" id="1_qgtiu"]
+[ext_resource type="PackedScene" path="res://furniture/models/estante-alta.glb" id="2_lsn36"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_telb1"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/estante-alta.png" id="4_05kw2"]
+
+[resource]
+script = ExtResource("3_telb1")
+id = "estante-alta"
+name = "Estante alta"
+rooms = PackedStringArray("sala", "escritorio")
+functions = PackedStringArray("armazenamento")
+size = Vector3(0.8, 1.76, 0.5)
+scene = ExtResource("2_lsn36")
+thumbnail = ExtResource("4_05kw2")
+palette = ExtResource("1_qgtiu")
+painted_materials = PackedStringArray("wood")
+darker_materials = PackedStringArray("woodDark")

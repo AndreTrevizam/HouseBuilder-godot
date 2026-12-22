@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/ceramica.tres" id="1_3tk4i"]
+[ext_resource type="PackedScene" path="res://furniture/models/pia-banheiro.glb" id="2_xvh4i"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_ow2yo"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/pia-banheiro.png" id="4_8v7ec"]
+
+[resource]
+script = ExtResource("3_ow2yo")
+id = "pia-banheiro"
+name = "Pia de banheiro"
+rooms = PackedStringArray("banheiro")
+functions = PackedStringArray("armazenamento")
+size = Vector3(0.86, 1.16, 0.6)
+scene = ExtResource("2_xvh4i")
+thumbnail = ExtResource("4_8v7ec")
+palette = ExtResource("1_3tk4i")
+painted_materials = PackedStringArray("carpetWhite")

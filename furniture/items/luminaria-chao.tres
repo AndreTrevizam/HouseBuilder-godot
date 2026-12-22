@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/luminaria.tres" id="1_jblxa"]
+[ext_resource type="PackedScene" path="res://furniture/models/luminaria-chao.glb" id="2_gggir"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_e4uf2"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/luminaria-chao.png" id="4_of7rs"]
+
+[resource]
+script = ExtResource("3_e4uf2")
+id = "luminaria-chao"
+name = "Luminária de chão"
+rooms = PackedStringArray("sala", "quarto")
+functions = PackedStringArray("iluminacao")
+size = Vector3(0.3, 1.72, 0.35)
+scene = ExtResource("2_gggir")
+thumbnail = ExtResource("4_of7rs")
+palette = ExtResource("1_jblxa")
+painted_materials = PackedStringArray("metal")
+light_energy = 3.0
+light_range = 5.0
+light_height = 1.55

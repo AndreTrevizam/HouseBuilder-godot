@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SurfaceFinish" format=3]
+
+[ext_resource type="Texture2D" path="res://room/textures/piso-tijolo.png" id="1_vu37o"]
+[ext_resource type="Script" path="res://room/surface_finish.gd" id="2_wo1ff"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_las32"]
+albedo_texture = ExtResource("1_vu37o")
+roughness = 0.92
+texture_filter = 5
+
+[resource]
+script = ExtResource("2_wo1ff")
+id = "piso-tijolo"
+name = "Tijolo"
+place = 1
+material = SubResource("StandardMaterial3D_las32")

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/tecido.tres" id="1_7x3bj"]
+[ext_resource type="PackedScene" path="res://furniture/models/sofa.glb" id="2_e30g7"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_nu8s5"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/sofa.png" id="4_wkucx"]
+
+[resource]
+script = ExtResource("3_nu8s5")
+id = "sofa"
+name = "Sofá"
+rooms = PackedStringArray("sala")
+functions = PackedStringArray("assentos")
+size = Vector3(1.96, 0.92, 0.82)
+scene = ExtResource("2_e30g7")
+thumbnail = ExtResource("4_wkucx")
+palette = ExtResource("1_7x3bj")
+painted_materials = PackedStringArray("carpet", "carpetBlue")

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/eletro.tres" id="1_7wngl"]
+[ext_resource type="PackedScene" path="res://furniture/models/geladeira.glb" id="2_gu0qb"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_ysik0"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/geladeira.png" id="4_5nrj0"]
+
+[resource]
+script = ExtResource("3_ysik0")
+id = "geladeira"
+name = "Geladeira"
+rooms = PackedStringArray("cozinha")
+functions = PackedStringArray("armazenamento")
+size = Vector3(0.86, 1.84, 0.58)
+scene = ExtResource("2_gu0qb")
+thumbnail = ExtResource("4_5nrj0")
+palette = ExtResource("1_7wngl")
+painted_materials = PackedStringArray("metalLight")

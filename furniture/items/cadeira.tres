@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/tecido.tres" id="1_4qcl7"]
+[ext_resource type="PackedScene" path="res://furniture/models/cadeira.glb" id="2_muuu1"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_re7pi"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/cadeira.png" id="4_s65pi"]
+
+[resource]
+script = ExtResource("3_re7pi")
+id = "cadeira"
+name = "Cadeira"
+rooms = PackedStringArray("cozinha", "sala", "escritorio")
+functions = PackedStringArray("assentos")
+size = Vector3(0.4, 0.92, 0.4)
+scene = ExtResource("2_muuu1")
+thumbnail = ExtResource("4_s65pi")
+palette = ExtResource("1_4qcl7")
+painted_materials = PackedStringArray("carpet", "carpetBlue")

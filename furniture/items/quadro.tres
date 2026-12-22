@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/quadro.tres" id="1_hcxvp"]
+[ext_resource type="PackedScene" path="res://furniture/models/quadro.tscn" id="2_ce4ht"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_nayii"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/quadro.svg" id="4_nb2p6"]
+
+[resource]
+script = ExtResource("3_nayii")
+id = "quadro"
+name = "Quadro"
+rooms = PackedStringArray("sala", "quarto", "escritorio")
+functions = PackedStringArray("parede", "decoracao")
+attachment = 3
+size = Vector3(0.6, 0.5, 0.05)
+scene = ExtResource("2_ce4ht")
+thumbnail = ExtResource("4_nb2p6")
+palette = ExtResource("1_hcxvp")
+painted_materials = PackedStringArray("body")
+darker_materials = PackedStringArray("body_dark")

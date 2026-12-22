@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeatherData" format=3]
+
+[ext_resource type="Texture2D" path="res://ui/icons/weather_cloudy.svg" id="1_iw7r4"]
+[ext_resource type="Script" path="res://environment/weather_data.gd" id="2_ox1xv"]
+
+[resource]
+script = ExtResource("2_ox1xv")
+id = "cloudy"
+name = "Nublado"
+icon = ExtResource("1_iw7r4")
+sunlight = 0.55
+clouds = 6
+wind_volume = 0.3
+birds_sing = true
+crickets_sing = true

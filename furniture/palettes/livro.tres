@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Palette" format=3]
+
+[ext_resource type="Script" path="res://furniture/palette.gd" id="1_0a7td"]
+
+[resource]
+script = ExtResource("1_0a7td")
+names = PackedStringArray("Vermelho", "Azul", "Verde", "Mostarda")
+colors = PackedColorArray(0.7882353, 0.4509804, 0.3529412, 1, 0.43529412, 0.56078434, 0.7019608, 1, 0.49803922, 0.6039216, 0.41568628, 1, 0.8509804, 0.6627451, 0.26666668, 1)

@@ -1,0 +1,17 @@
+[gd_resource type="SphereMesh" format=3]
+
+[ext_resource type="Shader" path="res://environment/rain.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="material"]
+shader = ExtResource("1")
+shader_parameter/color = Color(1, 1, 1, 0.9)
+shader_parameter/fall_speed = 0.8
+shader_parameter/slant = 0.0
+shader_parameter/sway = 0.25
+
+[resource]
+material = SubResource("material")
+radius = 0.035
+height = 0.07
+radial_segments = 5
+rings = 2

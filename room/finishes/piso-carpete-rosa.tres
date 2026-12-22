@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SurfaceFinish" format=3]
+
+[ext_resource type="Texture2D" path="res://room/textures/piso-carpete-rosa.png" id="1_ujrrd"]
+[ext_resource type="Script" path="res://room/surface_finish.gd" id="2_46h6g"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0bk2g"]
+albedo_texture = ExtResource("1_ujrrd")
+roughness = 0.92
+texture_filter = 5
+
+[resource]
+script = ExtResource("2_46h6g")
+id = "piso-carpete-rosa"
+name = "Carpete rosa"
+place = 1
+material = SubResource("StandardMaterial3D_0bk2g")

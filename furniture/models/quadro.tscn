@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="frame"]
+resource_name = "frame"
+albedo_color = Color(0.953, 0.933, 0.902, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="body"]
+resource_name = "body"
+albedo_color = Color(0.941, 0.639, 0.42, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="sun"]
+resource_name = "sun"
+albedo_color = Color(1.0, 0.953, 0.839, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="body_dark"]
+resource_name = "body_dark"
+albedo_color = Color(0.678, 0.459, 0.302, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = SubResource("frame")
+size = Vector3(0.6, 0.5, 0.05)
+
+[sub_resource type="QuadMesh" id="QuadMesh_2"]
+material = SubResource("body")
+size = Vector2(0.52, 0.42)
+
+[sub_resource type="QuadMesh" id="QuadMesh_3"]
+material = SubResource("body_dark")
+size = Vector2(0.216, 0.216)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+material = SubResource("sun")
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.001
+radial_segments = 18
+rings = 0
+
+[node name="Quadro" type="Node3D"]
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Canvas" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.026)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_2")
+
+[node name="Mountain" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.70711, -0.70711, 0, 0.70711, 0.70711, 0, 0, 0, 1, -0.048, 0.18, 0.028)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_3")
+
+[node name="Sun" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.084, 0.3, 0.027)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_4")

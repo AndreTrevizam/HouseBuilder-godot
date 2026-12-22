@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/madeira.tres" id="1_gd1b7"]
+[ext_resource type="PackedScene" path="res://furniture/models/escrivaninha.glb" id="2_6c0h8"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_n1gsq"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/escrivaninha.png" id="4_4e6nv"]
+
+[resource]
+script = ExtResource("3_n1gsq")
+id = "escrivaninha"
+name = "Escrivaninha"
+rooms = PackedStringArray("escritorio", "quarto")
+functions = PackedStringArray("superficies", "armazenamento")
+size = Vector3(1.47, 0.77, 0.78)
+scene = ExtResource("2_6c0h8")
+thumbnail = ExtResource("4_4e6nv")
+palette = ExtResource("1_gd1b7")
+painted_materials = PackedStringArray("wood")
+darker_materials = PackedStringArray("woodDark")
+top_size = Vector2(1.4, 0.72)
+top_height = 0.77

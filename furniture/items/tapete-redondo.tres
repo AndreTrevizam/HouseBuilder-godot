@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/tapete.tres" id="1_v0rlk"]
+[ext_resource type="PackedScene" path="res://furniture/models/tapete-redondo.glb" id="2_dhbxh"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_ctln5"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/tapete-redondo.png" id="4_4djws"]
+
+[resource]
+script = ExtResource("3_ctln5")
+id = "tapete-redondo"
+name = "Tapete redondo"
+rooms = PackedStringArray("sala", "quarto")
+functions = PackedStringArray("tapetes", "decoracao")
+attachment = 1
+size = Vector3(1.84, 0.02, 1.84)
+scene = ExtResource("2_dhbxh")
+thumbnail = ExtResource("4_4djws")
+palette = ExtResource("1_v0rlk")
+painted_materials = PackedStringArray("carpet")
+darker_materials = PackedStringArray("carpetDarker")

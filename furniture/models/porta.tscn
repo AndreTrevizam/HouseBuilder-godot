@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="body"]
+resource_name = "body"
+albedo_color = Color(0.961, 0.945, 0.918, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = SubResource("body")
+size = Vector3(0.9, 0.06, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = SubResource("body")
+size = Vector3(0.06, 2.04, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = SubResource("body")
+size = Vector3(0.06, 2.04, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="knob"]
+resource_name = "knob"
+albedo_color = Color(0.722, 0.541, 0.373, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = SubResource("body")
+size = Vector3(0.78, 2.04, 0.04)
+
+[sub_resource type="SphereMesh" id="SphereMesh_5"]
+material = SubResource("knob")
+radius = 0.035
+height = 0.07
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_6"]
+material = SubResource("knob")
+radius = 0.035
+height = 0.07
+radial_segments = 12
+rings = 6
+
+[node name="Porta" type="Node3D"]
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.07, 0)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Left" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 1.02, 0)
+mesh = SubResource("BoxMesh_2")
+
+[node name="Right" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 1.02, 0)
+mesh = SubResource("BoxMesh_3")
+
+[node name="Leaf" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)
+mesh = SubResource("BoxMesh_4")
+
+[node name="Knob" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1, 0.045)
+mesh = SubResource("SphereMesh_5")
+
+[node name="OuterKnob" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1, -0.045)
+mesh = SubResource("SphereMesh_6")

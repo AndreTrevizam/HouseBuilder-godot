@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/tecido.tres" id="1_rnj22"]
+[ext_resource type="PackedScene" path="res://furniture/models/cama-solteiro.glb" id="2_hrude"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_uacot"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/cama-solteiro.png" id="4_bh4av"]
+
+[resource]
+script = ExtResource("3_uacot")
+id = "cama-solteiro"
+name = "Cama de solteiro"
+rooms = PackedStringArray("quarto")
+functions = PackedStringArray("assentos")
+size = Vector3(1.14, 0.75, 2.25)
+scene = ExtResource("2_hrude")
+thumbnail = ExtResource("4_bh4av")
+palette = ExtResource("1_rnj22")
+painted_materials = PackedStringArray("carpet", "carpetBlue")
+top_size = Vector2(0.95, 1.8)
+top_height = 0.52

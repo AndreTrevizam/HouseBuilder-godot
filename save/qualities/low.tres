@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Quality" format=3]
+
+[ext_resource type="Script" path="res://save/quality.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "low"
+name = "Baixa"
+max_fps = 30
+max_pixel_ratio = 1.0
+shadow_size = 1024
+lamps = 4
+particles = 400
+msaa = 0

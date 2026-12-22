@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/madeira.tres" id="1_vrdf0"]
+[ext_resource type="PackedScene" path="res://furniture/models/prateleira-parede.tscn" id="2_clebd"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_4spel"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/prateleira-parede.svg" id="4_bt1a2"]
+
+[resource]
+script = ExtResource("3_4spel")
+id = "prateleira-parede"
+name = "Prateleira de parede"
+rooms = PackedStringArray("sala", "quarto", "cozinha", "escritorio")
+functions = PackedStringArray("parede", "superficies")
+attachment = 3
+size = Vector3(0.8, 0.05, 0.25)
+scene = ExtResource("2_clebd")
+thumbnail = ExtResource("4_bt1a2")
+palette = ExtResource("1_vrdf0")
+painted_materials = PackedStringArray("body")
+top_size = Vector2(0.8, 0.25)
+top_height = 0.05

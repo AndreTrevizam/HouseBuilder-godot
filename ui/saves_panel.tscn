@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/saves_panel.gd" id="1"]
+
+[node name="Meus cantinhos" type="ScrollContainer"]
+horizontal_scroll_mode = 0
+script = ExtResource("1")
+
+[node name="Content" type="VBoxContainer" parent="."]
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_constants/separation = 12
+
+[node name="Actions" type="HFlowContainer" parent="Content"]
+mouse_filter = 1
+
+[node name="New" type="Button" parent="Content/Actions"]
+unique_name_in_owner = true
+mouse_filter = 1
+custom_minimum_size = Vector2(0, 44)
+text = "Novo cantinho"
+theme_type_variation = &"PrimaryButton"
+
+[node name="Export" type="Button" parent="Content/Actions"]
+unique_name_in_owner = true
+mouse_filter = 1
+custom_minimum_size = Vector2(0, 44)
+text = "Exportar"
+
+[node name="Import" type="Button" parent="Content/Actions"]
+unique_name_in_owner = true
+mouse_filter = 1
+custom_minimum_size = Vector2(0, 44)
+text = "Importar"
+
+[node name="ReplaceWarning" type="PanelContainer" parent="Content"]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 1
+theme_type_variation = &"WarningPanel"
+
+[node name="Lines" type="VBoxContainer" parent="Content/ReplaceWarning"]
+mouse_filter = 1
+
+[node name="Text" type="Label" parent="Content/ReplaceWarning/Lines"]
+autowrap_mode = 2
+text = "Seu cantinho atual não está salvo e vai ser substituído."
+
+[node name="Buttons" type="HFlowContainer" parent="Content/ReplaceWarning/Lines"]
+mouse_filter = 1
+
+[node name="ExportFirst" type="Button" parent="Content/ReplaceWarning/Lines/Buttons"]
+unique_name_in_owner = true
+mouse_filter = 1
+custom_minimum_size = Vector2(0, 44)
+text = "Exportar antes"
+
+[node name="ReplaceAnyway" type="Button" parent="Content/ReplaceWarning/Lines/Buttons"]
+unique_name_in_owner = true
+mouse_filter = 1
+custom_minimum_size = Vector2(0, 44)
+text = "Continuar sem salvar"
+theme_type_variation = &"DangerButton"
+
+[node name="KeepRoom" type="Button" parent="Content/ReplaceWarning/Lines/Buttons"]
+unique_name_in_owner = true
+mouse_filter = 1
+custom_minimum_size = Vector2(0, 44)
+text = "Cancelar"
+
+[node name="MemoryHint" type="Label" parent="Content"]
+unique_name_in_owner = true
+visible = false
+theme_type_variation = &"Soft"
+autowrap_mode = 2
+text = "Seu navegador não está salvando. Use Exportar para guardar o cantinho num arquivo."
+
+[node name="Rows" type="VBoxContainer" parent="Content"]
+unique_name_in_owner = true
+mouse_filter = 1

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SurfaceFinish" format=3]
+
+[ext_resource type="Script" path="res://room/surface_finish.gd" id="1_irokh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uaqo6"]
+albedo_color = Color(0.9529412, 0.9019608, 0.8156863, 1)
+roughness = 0.92
+
+[resource]
+script = ExtResource("1_irokh")
+id = "parede-creme"
+name = "Creme"
+material = SubResource("StandardMaterial3D_uaqo6")

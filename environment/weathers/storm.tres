@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeatherData" format=3]
+
+[ext_resource type="Texture2D" path="res://ui/icons/weather_storm.svg" id="1_ebhiu"]
+[ext_resource type="Script" path="res://environment/weather_data.gd" id="2_ewbaw"]
+
+[resource]
+script = ExtResource("2_ewbaw")
+id = "storm"
+name = "Tempestade"
+icon = ExtResource("1_ebhiu")
+sunlight = 0.2
+clouds = 10
+falling = 1
+has_lightning = true
+rain_volume = 1.0
+wind_volume = 0.5

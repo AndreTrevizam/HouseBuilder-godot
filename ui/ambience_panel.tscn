@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/ambience_panel.gd" id="1"]
+[ext_resource type="Script" path="res://ui/hour_slider.gd" id="2"]
+[ext_resource type="Texture2D" path="res://ui/icons/sound_on.svg" id="3"]
+
+[node name="Ambiente" type="ScrollContainer"]
+horizontal_scroll_mode = 0
+script = ExtResource("1")
+
+[node name="Content" type="VBoxContainer" parent="."]
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_constants/separation = 12
+
+[node name="HourHeader" type="HBoxContainer" parent="Content"]
+mouse_filter = 1
+
+[node name="Title" type="Label" parent="Content/HourHeader"]
+theme_type_variation = &"Strong"
+size_flags_horizontal = 3
+text = "Hora do dia"
+
+[node name="HourValue" type="Label" parent="Content/HourHeader"]
+unique_name_in_owner = true
+theme_type_variation = &"Strong"
+
+[node name="Hour" type="HSlider" parent="Content"]
+custom_minimum_size = Vector2(0, 44)
+tooltip_text = "Hora do dia"
+script = ExtResource("2")
+
+[node name="Moments" type="HFlowContainer" parent="Content"]
+unique_name_in_owner = true
+mouse_filter = 1
+
+[node name="WeatherHeader" type="HBoxContainer" parent="Content"]
+mouse_filter = 1
+
+[node name="Title" type="Label" parent="Content/WeatherHeader"]
+theme_type_variation = &"Strong"
+size_flags_horizontal = 3
+text = "Clima"
+
+[node name="Weathers" type="HFlowContainer" parent="Content"]
+unique_name_in_owner = true
+mouse_filter = 1
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="SoundHeader" type="HBoxContainer" parent="Content"]
+mouse_filter = 1
+
+[node name="Title" type="Label" parent="Content/SoundHeader"]
+theme_type_variation = &"Strong"
+size_flags_horizontal = 3
+text = "Som"
+
+[node name="SoundRow" type="HBoxContainer" parent="Content"]
+mouse_filter = 1
+
+[node name="Mute" type="Button" parent="Content/SoundRow"]
+unique_name_in_owner = true
+mouse_filter = 1
+custom_minimum_size = Vector2(44, 44)
+theme_type_variation = &"IconButton"
+icon = ExtResource("3")
+toggle_mode = true
+tooltip_text = "Mudo"
+
+[node name="Volume" type="HSlider" parent="Content/SoundRow"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+size_flags_vertical = 4
+custom_minimum_size = Vector2(0, 44)
+tooltip_text = "Volume"
+max_value = 1.0
+step = 0.05
+scrollable = false
+
+[node name="Radio" type="CheckButton" parent="Content"]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 1
+custom_minimum_size = Vector2(0, 44)
+text = "Rádio"
+
+[node name="QualityHeader" type="HBoxContainer" parent="Content"]
+mouse_filter = 1
+
+[node name="Title" type="Label" parent="Content/QualityHeader"]
+theme_type_variation = &"Strong"
+size_flags_horizontal = 3
+text = "Qualidade gráfica"
+
+[node name="Qualities" type="HFlowContainer" parent="Content"]
+unique_name_in_owner = true
+mouse_filter = 1

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/luminaria.tres" id="1_gv4js"]
+[ext_resource type="PackedScene" path="res://furniture/models/pendente.glb" id="2_fo7in"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_bhwvu"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/pendente.png" id="4_gckx8"]
+
+[resource]
+script = ExtResource("3_bhwvu")
+id = "pendente"
+name = "Luminária pendente"
+rooms = PackedStringArray("sala", "cozinha", "quarto")
+functions = PackedStringArray("iluminacao")
+attachment = 4
+size = Vector3(0.24, 0.46, 0.24)
+scene = ExtResource("2_fo7in")
+thumbnail = ExtResource("4_gckx8")
+palette = ExtResource("1_gv4js")
+painted_materials = PackedStringArray("metal")
+light_energy = 3.0
+light_range = 5.0
+light_height = 0.05

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SurfaceFinish" format=3]
+
+[ext_resource type="Script" path="res://room/surface_finish.gd" id="1_fakm4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p3cex"]
+albedo_color = Color(0.95686275, 0.94509804, 0.9254902, 1)
+roughness = 0.92
+
+[resource]
+script = ExtResource("1_fakm4")
+id = "parede-externa-branca"
+name = "Branco externo"
+material = SubResource("StandardMaterial3D_p3cex")

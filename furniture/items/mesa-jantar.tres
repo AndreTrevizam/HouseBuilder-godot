@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/madeira.tres" id="1_43eee"]
+[ext_resource type="PackedScene" path="res://furniture/models/mesa-jantar.glb" id="2_1f66j"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_6woup"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/mesa-jantar.png" id="4_7cnha"]
+
+[resource]
+script = ExtResource("3_6woup")
+id = "mesa-jantar"
+name = "Mesa de jantar"
+rooms = PackedStringArray("cozinha", "sala")
+functions = PackedStringArray("superficies")
+size = Vector3(1.68, 0.65, 0.89)
+scene = ExtResource("2_1f66j")
+thumbnail = ExtResource("4_7cnha")
+palette = ExtResource("1_43eee")
+painted_materials = PackedStringArray("wood")
+darker_materials = PackedStringArray("woodDark")
+top_size = Vector2(1.6, 0.85)
+top_height = 0.65

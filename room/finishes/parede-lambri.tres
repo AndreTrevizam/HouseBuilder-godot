@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SurfaceFinish" format=3]
+
+[ext_resource type="Texture2D" path="res://room/textures/parede-lambri.png" id="1_6ev5u"]
+[ext_resource type="Script" path="res://room/surface_finish.gd" id="2_be2l3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oqjqj"]
+albedo_texture = ExtResource("1_6ev5u")
+roughness = 0.92
+texture_filter = 5
+
+[resource]
+script = ExtResource("2_be2l3")
+id = "parede-lambri"
+name = "Lambri"
+material = SubResource("StandardMaterial3D_oqjqj")

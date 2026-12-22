@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/esquadria.tres" id="1_sf1bv"]
+[ext_resource type="PackedScene" path="res://furniture/models/porta.tscn" id="2_jexj4"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_6tjek"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/porta.svg" id="4_054hl"]
+
+[resource]
+script = ExtResource("3_6tjek")
+id = "porta"
+name = "Porta"
+rooms = PackedStringArray("quarto", "sala", "cozinha", "banheiro", "escritorio", "externo")
+functions = PackedStringArray("portas-janelas")
+attachment = 5
+size = Vector3(0.9, 2.1, 0.15)
+stays_on_floor = true
+scene = ExtResource("2_jexj4")
+thumbnail = ExtResource("4_054hl")
+palette = ExtResource("1_sf1bv")
+painted_materials = PackedStringArray("body")

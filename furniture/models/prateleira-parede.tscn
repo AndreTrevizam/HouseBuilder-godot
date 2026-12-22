@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="body"]
+resource_name = "body"
+albedo_color = Color(0.784, 0.624, 0.447, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="bracket"]
+resource_name = "bracket"
+albedo_color = Color(0.333, 0.322, 0.353, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = SubResource("body")
+size = Vector3(0.8, 0.05, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = SubResource("bracket")
+size = Vector3(0.03, 0.12, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = SubResource("bracket")
+size = Vector3(0.03, 0.12, 0.06)
+
+[node name="Prateleira" type="Node3D"]
+
+[node name="Board" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+mesh = SubResource("BoxMesh_1")
+
+[node name="LeftBracket" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.256, -0.06, -0.095)
+mesh = SubResource("BoxMesh_2")
+
+[node name="RightBracket" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.256, -0.06, -0.095)
+mesh = SubResource("BoxMesh_3")

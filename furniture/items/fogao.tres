@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://furniture/palettes/eletro.tres" id="1_7recv"]
+[ext_resource type="PackedScene" path="res://furniture/models/fogao.glb" id="2_cle2m"]
+[ext_resource type="Script" path="res://furniture/item_data.gd" id="3_hry5o"]
+[ext_resource type="Texture2D" path="res://furniture/thumbs/fogao.png" id="4_i3y3x"]
+
+[resource]
+script = ExtResource("3_hry5o")
+id = "fogao"
+name = "Fogão"
+rooms = PackedStringArray("cozinha")
+functions = PackedStringArray("superficies")
+size = Vector3(0.86, 0.9, 0.9)
+scene = ExtResource("2_cle2m")
+thumbnail = ExtResource("4_i3y3x")
+palette = ExtResource("1_7recv")
+painted_materials = PackedStringArray("metal")
